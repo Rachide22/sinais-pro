@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sala de Sinais GAP</title>
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#040814;
+      --card-grad-start:#07102a;
+      --card-grad-end:#061022;
+      --accent:#00eaff;
+      --accent-2:#39aaff;
+      --muted:#bfc7d6;
+      --glass: rgba(255,255,255,0.04);
+      --success:#28c76f;
+      --danger:#ff6b3d;
+      --radius:16px;
+      --maxw:720px;
+      --shadow: 0 6px 24px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      --glass-border: rgba(255,255,255,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,138,255,0.05), transparent),
+                  linear-gradient(180deg, #010214 0%, #030418 100%),
+                  var(--bg);
+      color: #eef2f7;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      margin: 12px;
+    }
+
+    header.appbar{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+    .logo {
+      display:inline-grid;
+      place-items:center;
+      width:52px;
+      height:52px;
+      border-radius:12px;
+      background: linear-gradient(135deg,var(--accent),#6de6ff 60%);
+      box-shadow: 0 6px 18px rgba(2,200,255,0.08);
+      font-weight:700;
+      color:#00121a;
+      font-size:1.05rem;
+    }
+    .app-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .app-title strong{
+      color:var(--accent);
+      font-size:1.1rem;
+    }
+    .app-sub{font-size:0.82rem;color:var(--muted)}
+
+    /* Card */
+    .card{
+      border-radius:var(--radius);
+      padding:20px;
+      background: linear-gradient(180deg,var(--card-grad-start), var(--card-grad-end));
+      box-shadow:var(--shadow);
+      border: 1px solid var(--glass-border);
+    }
+
+    .top-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .status{
+      font-size:0.95rem;
+      color:var(--muted);
+    }
+
+    .cta-group{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, opacity .12s ease;
+      user-select:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent), #6de6ff 80%);
+      color:#002233;
+      box-shadow: 0 8px 30px rgba(0,230,255,0.08);
+    }
+    .btn-outline{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+    .meta{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      color:var(--muted);
+      font-size:0.95rem;
+      margin-top:12px;
+    }
+
+    /* counter */
+    .counter{
+      display:inline-grid;
+      place-items:center;
+      background:var(--glass);
+      padding:10px 14px;
+      border-radius:10px;
+      min-width:78px;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    /* entries */
+    .entries{
+      margin-top:18px;
+    }
+    .entries h3{
+      margin:0 0 10px 0;
+      font-size:1rem;
+      color:var(--muted);
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .entry{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border:1px solid rgba(255,255,255,0.02);
+      font-size:0.95rem;
+    }
+    .entry .time{width:95px; color:var(--muted); font-weight:600}
+    .chip{
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:0.88rem;
+      background: rgba(0,0,0,0.25);
+      color:#fff;
+    }
+    .chip.azul{ background: linear-gradient(90deg,var(--accent-2), #60c1ff); color:#00121a; }
+    .chip.rosa{ background: linear-gradient(90deg,#ff66b2,#ff86c9); color:#13000a; }
+    .chip.roxo{ background: linear-gradient(90deg,#8b6bff,#c7a8ff); color:#0f022b; }
+
+    /* demo row */
+    .demo{
+      margin-top:16px;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(90deg, rgba(40,199,111,0.06), rgba(0,234,255,0.03));
+      color:var(--muted);
+      font-size:0.95rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .demo strong{ color:var(--success); }
+
+    footer.note{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:0.85rem;
+      text-align:center;
+    }
+
+    /* Responsiveness */
+    @media (min-width:900px){
+      .top-row{gap:18px}
+    }
+
+    @media (min-width:720px){
+      .card{padding:24px}
+      .logo{width:64px;height:64px;border-radius:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header class="appbar" aria-hidden="false">
+      <div class="logo" aria-hidden="true">GAP</div>
+      <div class="app-title">
+        <strong>🚀 Sala de Sinais GAP</strong>
+        <span class="app-sub">Sinais automáticos 24/7 • atualizações contínuas</span>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="titulo-principal">
+      <div class="top-row" style="align-items:flex-start">
+        <div>
+          <div id="titulo-principal" class="status">Sinais automáticos • atualização em tempo real</div>
+          <div class="meta" aria-live="polite">
+            <div class="counter" title="Próximo sinal" id="contador">00s</div>
+            <div id="online" style="font-weight:700">— pessoas online</div>
+            <div style="color:var(--muted)">novos sinais a cada minuto</div>
+          </div>
+        </div>
+
+        <div class="cta-group" role="group" aria-label="Ações rápidas">
+          <a class="btn btn-primary" href="https://media1.placard.co.mz/redirect.aspx?pid=2229&bid=1514" id="criarConta">
+            🔥 Criar conta
+          </a>
+          <a class="btn btn-outline" href="https://chat.whatsapp.com/CsawhJMpl9iAeGvShuedyc?mode=ems_copy_t" id="grupoVip">
+            💬 Grupo VIP
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top:14px" class="alerta" role="note" aria-live="polite">
+        <strong>📢 Caro jogador:</strong> para garantir acesso total aos sinais, crie sua conta na plataforma recomendada. Se já possui, mantenha a sessão ativa e aguarde os sinais abaixo.
+      </div>
+
+      <div class="entries" aria-labelledby="entradas-titulo">
+        <h3 id="entradas-titulo">📊 Entradas confirmadas</h3>
+
+        <div class="list" id="listaEntradas" aria-live="polite" aria-relevant="additions">
+          <!-- Entradas geradas via JS -->
+        </div>
+      </div>
+
+      <div class="demo" aria-hidden="false">
+        <div>✅ Demonstração:</div>
+        <div style="text-align:right"><strong id="demoValor">Mário lucrou 6.519,92 MT</strong><div style="font-size:0.86rem;color:var(--muted)">🌹 19.12x</div></div>
+      </div>
+
+      <footer class="note" role="contentinfo">
+        <small>Use com responsabilidade. Resultados passados não garantem lucros futuros.</small>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    /**********************
+     * Configuração fácil *
+     **********************/
+    const CONFIG = {
+      nextSeconds: 25,          // segundos do contador
+      minOnline: 300,           // mínimo de pessoas online (simulado)
+      maxOnline: 380,           // máximo
+      initialEntries: [
+        { timeOffsetSec: 185, color: 'azul', label: 'azul • 1.44x' },
+        { timeOffsetSec: 125, color: 'rosa', label: 'rosa • 25.9x' },
+        { timeOffsetSec: 65,  color: 'roxo', label: 'roxo • 6.76x' }
+      ],
+      demoText: 'Mário lucrou 6.519,92 MT com 🌹 19.12x'
+    };
+
+    /**********************
+     * Utilitários simples *
+     **********************/
+    function pad2(n){ return String(n).padStart(2,'0'); }
+
+    function formatTimeFromOffset(offsetSeconds){
+      // cria hora HH:MM:SS a partir do timestamp atual menos offset
+      const d = new Date(Date.now() - offsetSeconds * 1000);
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    }
+
+    /*************************
+     * Contador principal UI *
+     *************************/
+    (function initCounter(){
+      const contadorEl = document.getElementById('contador');
+      let t = CONFIG.nextSeconds;
+      function tick(){
+        contadorEl.textContent = pad2(t) + 's';
+        t--;
+        if(t < 0){
+          // reset and optionally atualizar lista
+          t = CONFIG.nextSeconds;
+          // simula chegada novo sinal
+          addRandomEntry();
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /************************
+     * Pessoas online (sim) *
+     ************************/
+    (function initOnline(){
+      const el = document.getElementById('online');
+      function refresh(){
+        const v = Math.floor(Math.random()*(CONFIG.maxOnline - CONFIG.minOnline + 1)) + CONFIG.minOnline;
+        el.textContent = v + ' pessoas online';
+      }
+      refresh();
+      setInterval(refresh, 8000);
+    })();
+
+    /***********************
+     * Entradas (lista UI) *
+     ***********************/
+    const lista = document.getElementById('listaEntradas');
+
+    function createEntryEl(timeStr, colorClass, text){
+      const div = document.createElement('div');
+      div.className = 'entry';
+      div.innerHTML = `
+        <div class="time">${timeStr}</div>
+        <div style="flex:1">${text}</div>
+        <div class="chip ${colorClass}">${text.split(' • ')[0]}</div>
+      `;
+      return div;
+    }
+
+    function renderInitial(){
+      lista.innerHTML = '';
+      CONFIG.initialEntries.forEach(e=>{
+        const t = formatTimeFromOffset(e.timeOffsetSec);
+        const el = createEntryEl(t, e.color, t + ' — ' + e.label);
+        lista.appendChild(el);
+      });
+    }
+
+    function addRandomEntry(){
+      // cria uma entrada demo com valores aleatórios — podes adaptar ou ligar a API real
+      const colors = ['azul','rosa','roxo'];
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      const multiplier = (Math.random()*24 + 1).toFixed(2); // 1.00 - 25.00
+      const label = color + ' • ' + multiplier + 'x';
+      const time = formatTimeFromOffset(0);
+      const el = createEntryEl(time, color, time + ' — ' + label);
+      // adiciona no topo
+      lista.insertBefore(el, lista.firstChild);
+      // mantém só as últimas 12 entradas
+      if(lista.children.length > 12) lista.removeChild(lista.lastChild);
+    }
+
+    renderInitial();
+
+    // Demo valor
+    document.getElementById('demoValor').textContent = CONFIG.demoText;
+
+    /*******************************
+     * Pequenas melhorias de A11Y *
+     *******************************/
+    // Permite navegação por teclado visível
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Tab'){ document.documentElement.style.scrollBehavior = 'smooth'; }
+    });
+  </script>
+</body>
+</html>
